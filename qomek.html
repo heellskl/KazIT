@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <title>Қазақ Тілін Жетілдіру Волонтерлік Платформасы</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts қосу -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome қосу -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <!-- Навигация -->
+    <header>
+        <nav>
+            <ul><li><a style="color: #bf3300;" href="index.html">Артқа</a></li></ul>
+            <div class="logo">Волонтерлік Платформа</div>
+            <ul class="nav-links">
+                <li><a href="#home">Басты бет</a></li>
+                <li><a href="#projects">Жобалар</a></li>
+                <li><a href="#registration">Тіркелу</a></li>
+                <li><a href="#reviews">Пікірлер</a></li>
+                <li><a href="#calendar">Күнтізбе</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Хероу секциясы -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Қазақ тілін бірге дамытуға шақырамыз!</h1>
+            <p>Біздің волонтерлік қауымдастыққа қосылып, ана тіліміздің дамуына үлес қосыңыз.</p>
+            <a href="#registration" class="btn">Қосылу</a>
+        </div>
+    </section>
+
+    <!-- Жобалар бөлімі -->
+    <section style="margin-top: -200px;" id="projects">
+        <h2>Ағымдағы Жобалар</h2>
+        <div class="project-list">
+            <div class="project-item">
+                <img src="img/material.jpg" alt="Жоба 1">
+                <h3>Жоба 1</h3>
+                <p>Қазақ тіліндегі оқу материалдарын әзірлеу.</p>
+                <a onclick="toggleProverbs()" class="btn">Көбірек білу</a>
+            </div>
+            <div class="project-item">
+                <img src="img/audarma.jpg" alt="Жоба 2">
+                <h3>Жоба 2</h3>
+                <p>Аударма жұмыстарында көмек көрсету.</p>
+                <a href="#" class="btn">Көбірек білу</a>
+            </div>
+            <div class="project-item">
+                <img src="img/kazaksha.png" alt="Жоба 3">
+                <h3>Жоба 3</h3>
+                <p>Тіл үйрену іс-шараларын ұйымдастыру.</p>
+                <a href="#" class="btn">Көбірек білу</a>
+            </div>
+        </div>
+    </section>
+    <script> 
+        function toggleAlphabet() {
+        const content = document.getElementById("alphabet-content");
+        content.style.display = content.style.display === "block" ? "none" : "block";
+    }</script>
+
+    <!-- Тіркелу бөлімі -->
+    <section id="registration">
+        <h2>Бізге Қосылыңыз</h2>
+        <form action="#" method="post">
+            <label for="name">Аты-жөні:</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="email">Электрондық пошта:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="interest">Қызығушылық танытатын жоба:</label>
+            <select id="interest" name="interest">
+                <option value="project1">Жоба 1</option>
+                <option value="project2">Жоба 2</option>
+                <option value="project3">Жоба 3</option>
+            </select>
+
+            <input type="submit" value="Жіберу" class="btn">
+        </form>
+    </section>
+
+    <!-- Пікірлер бөлімі -->
+    <section id="reviews">
+        <h2>Қатысушылардың Пікірлері</h2>
+        <div class="review-slider">
+            <div class="review-item">
+                <p>"Тамаша платформа! Маған пікірлес адамдарды табуға көмектесті."</p>
+                <h4>- Әлия</h4>
+            </div>
+            <div class="review-item">
+                <p>"Материалдарды аудару жобасына қатысып жатырмын, өте қызықты."</p>
+                <h4>- Ерлан</h4>
+            </div>
+            <div class="review-item">
+                <p>"Іс-шаралар өте пайдалы және ұйымдасқан."</p>
+                <h4>- Динара</h4>
+            </div>
+        </div>
+    </section>
+
+    <!-- Күнтізбе бөлімі -->
+    <section id="calendar">
+        <h2>Іс-шаралар Күнтізбесі</h2>
+        <table>
+            <tr>
+                <th>Күні</th>
+                <th>Іс-шара</th>
+                <th>Орны</th>
+            </tr>
+            <tr>
+                <td>10 қазан</td>
+                <td>Оқыту әдістемесі бойынша онлайн-семинар</td>
+                <td>Zoom</td>
+            </tr>
+            <tr>
+                <td>15 қазан</td>
+                <td>Алматыда волонтерлердің кездесуі</td>
+                <td>Алматы, «Достық» орталығы</td>
+            </tr>
+            <tr>
+                <td>20 қазан</td>
+                <td>Қазақ тілінде дебаттар</td>
+                <td>Нұр-Сұлтан, Жастар сарайы</td>
+            </tr>
+        </table>
+    </section>
+
+    <!-- Аяқ жағы -->
+    <footer>
+        <div class="social-media">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-telegram-plane"></i></a>
+        </div>
+        <p>&copy; 2023 Волонтерлік Платформа. Барлық құқықтар қорғалған.</p>
+    </footer>
+
+    <!-- JavaScript (пікірлер слайдері үшін) -->
+    <script>
+        // Пікірлер слайдері
+        const reviews = document.querySelectorAll('.review-item');
+        let currentReview = 0;
+
+        function showReview(index) {
+            reviews.forEach((review, i) => {
+                review.style.display = i === index ? 'block' : 'none';
+            });
+        }
+
+        function nextReview() {
+            currentReview = (currentReview + 1) % reviews.length;
+            showReview(currentReview);
+        }
+
+        // Әр 5 секунд сайын пікірді ауыстыру
+        setInterval(nextReview, 5000);
+
+        // Бастапқы пікірді көрсету
+        showReview(currentReview);
+    </script>
+</body>
+</html>

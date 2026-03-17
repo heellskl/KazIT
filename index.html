@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Қазақ тілі</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<!-- Подключение шрифта Roboto с различными стилями -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<!-- Подключение иконок FontAwesome -->
+
+    <style>
+        /* Основные стили */
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7fc; 
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Общие стили для кнопок */
+        button {
+            background: #3b4d7c;
+            color: #fff;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        button:hover {
+            background: #2c3e5c;
+            transform: scale(1.05);
+        }
+
+        /* Приветствие */
+        .welcome-screen {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            background-color: #3b4d7c;
+            color: white;
+            padding: 20px;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        .welcome-screen h1 {
+            font-size: 3rem;
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .welcome-screen p {
+            font-size: 1.3rem;
+            margin-top: 10px;
+        }
+
+        .btn-start {
+            background-color: #ffcc5c;
+            color: #3b4d7c;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+
+        .btn-start:hover {
+            background-color: #ffb84d;
+            transform: scale(1.05);
+        }
+
+        /* Анимация для приветствия */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Каталог */
+        .catalog {
+            display: none;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        header {
+            background: #2c3e5c;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 2.5rem;
+            border-bottom: 4px solid #ffcc5c;
+        }
+
+        /* Добавление новых страниц */
+        nav ul {
+            width: 10%%;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            background: #ffcc5c;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+
+        nav ul li {
+            margin: 0 20px;
+        }
+
+        nav ul li a {
+            color: #3b4d7c;
+            text-decoration: none;
+            padding: 15px 30px;
+            display: block;
+            border-radius: 5px;
+            font-size: 1.2rem;
+            font-weight: 500;
+            transition: background-color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            background-color: #ffb84d;
+        }
+
+        .section {
+            
+            padding: 40px 0;
+        }
+
+        .content {
+            max-width: 100%; /* Увеличиваем максимальную ширину блока */
+            margin: 0 auto; /* Центрируем блок */
+      
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+        }
+
+        .contact-info div {
+            width: 30%;
+        }
+        .form-container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        textarea {
+            font-family: Arial, sans-serif;
+            width: 100%;
+            height: 150px;
+            padding: 10px;
+            font-size: 16px;
+            margin-top: 20px; /* Это добавит отступ сверху */
+        }
+
+        .form-container input,
+        .form-container textarea {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 1rem;
+        }
+
+        .map {
+            margin-top: 20px;
+            width: 100%;
+            height: 300px;
+            border-radius: 10px;
+        }
+
+        /* Интерактивный отзыв */
+        .reviews {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .reviews blockquote {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .reviews blockquote p {
+            font-style: italic;
+            font-size: 1.1rem;
+        }
+
+        .reviews blockquote footer {
+            text-align: right;
+            font-weight: bold;
+            color: #3b4d7c;
+        }
+
+        /* Анимация контента */
+        .fadeIn {
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .two-columns {
+            display: none;
+            column-count: 2; /* Устанавливает количество столбцов */
+            column-gap: 20px; /* Зазор между столбцами */
+        }
+        .content-image {
+            float: left 200px; 
+            margin-right: 20px;
+            margin-left: -270px;
+      width: 500px; /* Устанавливаем ширину изображения на 100% от родительского контейнера */
+      height: auto; /* Высота пропорциональна ширине */
+      max-width: 500px; /* Максимальная ширина изображения */
+      margin-top: 100px; /* Отступ сверху */
+    }
+    .content p {
+        padding: 15px;  
+      font-weight: bold; /* Жирный шрифт */
+      font-size: 20px; /* Большой размер шрифта */
+      /*text-align: center; /* Выравнивание по центру */
+      margin: 0; /* Убираем отступы */
+    }
+    /* Анимация появления */
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px); /* Сдвиг вниз для эффекта */
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0); /* Исходное положение */
+  }
+}
+
+/* Применяем анимацию к элементу */
+.fadeIn {
+  animation: fadeIn 1s ease-in-out; /* Применяем анимацию с длительностью 1 секунда */
+}
+
+/* Для кнопки с эффектом изменения фона */
+button {
+  transition: background-color 0.3s ease; /* Плавное изменение фона кнопки */
+}
+
+button:hover {
+  background-color: #4CAF50; /* При наведении кнопка меняет цвет */
+}
+/* Улучшенный стиль контейнера */
+.content {
+  background: linear-gradient(135deg, #f5f7fa, #c3cfe2); /* Градиентный фон */
+  border-radius: 15px; /* Скругленные углы */
+  padding: 30px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Тень */
+  transition: all 0.3s ease; /* Плавный переход для изменений */
+  max-width: 800px; /* Ограничение ширины */
+  margin: 20px auto; /* Центрирование контейнера */
+}
+
+.content:hover {
+  transform: scale(1.05); /* Увеличение размера контейнера при наведении */
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2); /* Увеличенная тень */
+}
+
+h2 {
+  text-align: center; /* Выравнивание заголовка по центру */
+  font-size: 2.2em; /* Размер шрифта */
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20px; /* Отступ снизу */
+}
+
+button {
+  background-color: #007BFF; /* Синий цвет для кнопки */
+  color: white;
+  padding: 10px 20px;
+  font-size: 1.1em;
+  border-radius: 5px; /* Скругленные углы */
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+button:hover {
+  background-color: #0056b3; /* Изменение фона кнопки при наведении */
+  transform: scale(1.05); /* Увеличение кнопки */
+}
+
+/* Для текста в контейнере */
+.two-columns {
+  font-family: 'Arial', sans-serif;
+  font-size: 1.1em;
+  line-height: 1.6;
+  margin-top: 20px;
+}
+
+/* Улучшение внешнего вида списков */
+ul {
+  list-style-type: none; /* Убираем стандартные маркеры */
+  padding-left: 0;
+}
+
+ul li {
+  padding: 10px;
+  background-color: #fff;
+  margin-bottom: 10px;
+  border-radius: 5px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Легкая тень для списка */
+}
+
+/* Стиль для кнопки с плавным переходом */
+button:focus {
+  outline: none; /* Убираем обводку при фокусе */
+}
+
+nav ul {
+  list-style-type: none; /* Убираем стандартные маркеры */
+  padding: 0;
+  margin: 0;
+  display: flex;
+  justify-content: space-around;
+}
+
+nav li {
+  display: inline-block;
+}
+
+nav a {
+  font-size: 0.9em; /* Уменьшаем размер шрифта */
+  padding: 10px 15px; /* Уменьшаем отступы */
+  text-decoration: none;
+  color: #333;
+  background-color: #f5f5f5;
+  border-radius: 5px;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+nav a:hover {
+  background-color: #007BFF; /* Цвет фона при наведении */
+  color: white; /* Цвет текста при наведении */
+  transform: scale(1.05); /* Увеличение кнопки при наведении */
+}
+
+#button {
+  font-size: 0.9em; /* Можно уменьшить размер текста только для этой кнопки */
+}
+
+nav ul {
+    max-width: 100%; /* Уменьшаем максимальную ширину до 80% */
+    margin: 0 auto; /* Центрируем контейнер */
+    padding: 10px; /* Убираем лишние отступы */
+    list-style-type: none; /* Убираем маркеры списка */
+    display: flex; /* Используем flexbox для равномерного распределения кнопок */
+    justify-content: space-around; /* Расставляем кнопки на равном расстоянии */
+}
+
+nav ul li a {
+    padding: 3px 40x; /* Увеличиваем отступы внутри кнопок для улучшения внешнего вида */
+    font-size: 18px; /* Можно уменьшить размер текста, чтобы сделать кнопки меньше */
+    border-radius: 5px; /* Добавляем скругления для кнопок */
+    transition: background-color 0.3s ease; /* Добавляем плавный эффект для фона при наведении */
+}
+
+nav ul li a:hover {
+    background-color: #ffb84d; /* Цвет при наведении */
+}
+ 
+
+
+
+        
+    </style>
+</head>
+<body>
+   
+
+<!-- Приветственный экран -->
+<div id="welcome-screen" class="welcome-screen">
+    <h1>Қош келдіңіз!</h1>
+    <p>Бұл сайт қазақ тілін үйренуге және IT-терминдерді қазақша түсінуге көмектеседі.</p>
+    <button class="btn-start" onclick="showCatalog()">Сайтқа өту <i class="fas fa-arrow-right"></i></button>
+</div>
+
+<!-- Каталог -->
+<div class="catalog" id="catalog" style="display:none;">
+    <header>
+        <h1 id="catalog" >Қазақ тілі және IT</h1>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="h2.html" id="button">IT терминдер</a></li>
+            <li><a href="#alphabet" onclick="toggleAlphabet()">Әліпби</a></li>
+            <li><a href="#proverbs" onclick="toggleProverbs()">Мақал-мәтелдер</a></li>
+            <li><a href="#contact" onclick="showContactPage()">Сайт туралы</a></li>
+            <li><a href="#reviews" onclick="showReviews()">Пікірлер</a></li>
+            <li><a href="qomek.html" id="button">Көмек көрсету</a></li>
+        </ul>
+    </nav>
+</div>
+
+<script>
+    // Функция для скрытия приветственного экрана и отображения каталога
+function hideWelcomeScreen() {
+    const welcomeScreen = document.getElementById('welcome-screen');
+    const catalogSection = document.getElementById('catalog');
+
+    // Скрываем приветственный экран
+    welcomeScreen.style.display = "none";
+
+    // Показываем раздел каталога
+    catalogSection.style.display = "block";
+}
+
+// Обработчик клика по ссылке "Басты бет"
+document.getElementById('home-link').addEventListener('click', function(event) {
+    // Предотвращаем стандартное поведение перехода по ссылке
+    event.preventDefault();
+
+    // Скрываем приветственный экран и показываем каталог
+    hideWelcomeScreen();
+});
+
+// Функция для обработки параметра 'page' из URL
+function showPageFromQuery() {
+    const params = new URLSearchParams(window.location.search); // Получаем параметры из URL
+    const page = params.get('page'); // Извлекаем параметр 'page'
+
+    if (page === 'catalog') {
+        // Если параметр 'page' равен 'catalog', показываем раздел каталога
+        hideWelcomeScreen();
+    }
+}
+
+// Запуск функции при загрузке страницы
+document.addEventListener("DOMContentLoaded", function() {
+    showPageFromQuery();
+});
+
+</script>
+
+        
+        
+        <div class="section" id="proverbs">
+            <div class="content">
+                <h2>Мақал-мәтелдер</h2>
+                <button onclick="toggleProverbs()">Толық көрсету</button>
+                <div class="two-columns" id="proverbs-content" class="fadeIn">
+                    <ul>
+                        <li>Тіл тас жарады,<br>тас жармаса бас жарады.</li>
+                        <li>Ана сүті бой өсіреді<br> Ана тілі ой өсіреді.</li>
+                        <li>Тіл қылыштан өткір.</li>
+                        <li>Ер жігіт ел үшін туады, ел үшін өледі.</li>
+                        <li>Сөзден сөз туады, іске жалғасады.</li>
+                        <li>Тілдің жүйрігі сөзден озады<br>
+                            Ақылдың жүйрігі ойдан озады</li>
+                        <li>Көп жасаған білмейді, көп көрген біледі.</li>
+                        <li>Бірлік бар жерде тірлік бар.
+
+                        </li>
+                        <li>Тілге құрмет – елге құрмет<br>
+                            Тілсіз ел – түпсіз көл</li>
+                        <li>Өнер алды – қызыл тіл<br>
+                            Тілден артық қазына жоқ</li>
+                        <li>Ана тілің – арың бұл<br>
+                            Ұяттың бетін жуындыр</li>
+                        <li>Тіл – халықтың жаны.</li>
+                        <li>Сөз сүйектен өтеді<br>
+                            Қазаннан қақпақ кетсе, иттен ұят кетеді</li>
+                        <li>Сөзің тәтті болса, досың көп<br>
+                            Айтқан сөзің ащы болса, жауың көп</li>
+                        <li>Ойнап сөйлесең де, ойлап сөйле.</li>
+                        <li>Сөз – ақылдың айнасы.</li>
+                        <li>Көп түкірсе – көл.</li>
+                        <li>Еңбек етсең ерінбей, тояды қарның тіленбей.</li>
+                        <li>Туған жердің қадірін шетте жүрсең білерсің.</li>
+                        <li>Досы көпті жау алмайды.</li>
+                        <li>Ақыл көпке жеткізеді.</li>
+                        <li>Тілдің жүйрігі сөзден озады<br>Ақылдың жүйрігі ойдан озады</li>
+                        <li>Тілге құрмет – елге құрмет<br>Тілсіз ел – түпсіз көл</li>
+                        <li>Өнер алды – қызыл тіл<br>Тілден артық қазына жоқ</li>
+                        <li>Жақсы сөз – жарым ырыс<br>Жаман сөз – жанға қас</li>
+                        <li>Ана тілің – арың бұл<br>Ұяттың бетін жуындыр</li>
+                        <li>Бас кеспек болса да, тіл кеспек жоқ<br>Тіл – жанның кілті</li>
+                        <li>Сөзің тәтті болса, досың көп<br>Айтқан сөзің ащы болса, жауың көп</li>
+                        <li>Ойнап сөйлесең де, ойлап сөйле<br>Тіл қадірін білмеген, ел қадірін білмейді</li>
+                        <li>Білімді мыңды жығады<br>Білекті бірді жығады</li>
+                        <li>Сөз сүйектен өтеді<br>Қазаннан қақпақ кетсе, иттен ұят кетеді</li>
+                        
+ч   
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <script>
+            // Функция для переключения видимости контента
+            function toggleProverbs() {
+              const content = document.getElementById('proverbs-content');
+              if (content.style.display === "none" || content.style.display === "") {
+                content.style.display = "block";  // Показываем контент
+                content.classList.add("fadeIn");  // Добавляем анимацию
+              } else {
+                content.style.display = "none";  // Скрываем контент
+              }
+            }
+          </script>
+        
+        <div class="section" id="alphabet">
+            <div class="content">
+                <h2>Қазақ әліпбиі</h2>
+                <button onclick="toggleAlphabet()">Толық ақпаратты көрсету</button>
+                <div class="two-columns" id="alphabet-content" class="fadeIn">
+                    <p>Қазақ әліпбиі – ұлттық тіліміздің негізі.</p>
+
+                    <img src="img/alphabet.jpg" alt="Қазақ әліпбиі" class="content-image">
+                </div>
+            </div>
+        </div>
+
+        <!-- Контакты -->
+        <div class="section" id="contact">
+            <div class="content">
+                <h2>Байланыс</h2>
+                <div class="contact-info">
+                    <div>
+                        <h3>Біздің мекенжайымыз</h3>
+                        <p>Қазақстан, Каскелен қаласы, Университет SDU</p>
+                    </div>
+                    <div>
+                        <h3>Телефон</h3>
+                        <p>+7 777 123 45 67</p>
+                    </div>
+                    <div>
+                        <h3>Электронды пошта</h3>
+                        <p>info@kazakhtili.kz</p>
+                    </div>
+                </div>
+                <div class="form-container">
+                    <h3>Хабарлама қалдыру</h3>
+                    <form>
+                        <input type="text" placeholder="Атыңыз" required>
+                        <input type="email" placeholder="Электронды пошта" required>
+                        <textarea placeholder="Хабарламаңыз" required></textarea>
+                        <button type="submit">Жіберу</button>
+                    </form>
+                </div>
+                <div class="map">
+                    <iframe src="https://maps.google.com/maps?q=Университет%20SDU%2C%20Каскелен&t=&z=15&ie=UTF8&iwloc=&output=embed" frameborder="0" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+
+        <!-- Отзывы -->
+        <div class="section" id="reviews">
+            <div class="content">
+                <h2>Пайдаланушылардың пікірлері</h2>
+                <div class="reviews">
+                    <blockquote>
+                        <p>Бұл сайт өте пайдалы! Қазақ тілін үйрену үшін керемет ресурстар бар.</p>
+                        <footer>Айгерім, Алматы</footer>
+                    </blockquote>
+                    <blockquote>
+                        <p>Мен мақал-мәтелдермен таныстым. Керемет!</p>
+                        <footer>Нұрлан, Қарағанды</footer>
+                    </blockquote>
+                    <blockquote>
+                        <p>Сайттың дизайны өте әдемі және ыңғайлы.</p>
+                        <footer>Жанар, Шымкент</footer>
+                    </blockquote>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Функции для отображения/скрытия контента
+        function showCatalog() {
+            document.getElementById("welcome-screen").style.display = "none";
+            document.getElementById("catalog").style.display = "block";
+        }
+    
+        function toggleAlphabet() {
+            const content = document.getElementById("alphabet-content");
+            content.style.display = content.style.display === "block" ? "none" : "block";
+        }
+    
+        function toggleProverbs() {
+            const content = document.getElementById("proverbs-content");
+            content.style.display = content.style.display === "block" ? "none" : "block";
+        }
+    
+        function hideAllSections() {
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => section.style.display = 'none');
+        }
+    
+        function showAboutPage() {
+            hideAllSections(); // Скрываем все разделы
+            document.getElementById("about").style.display = "block"; // Показываем только раздел "О сайте"
+        }
+    
+        function showContactPage() {
+            hideAllSections();
+            document.getElementById("contact").style.display = "block";
+        }
+    
+        function showReviews() {
+            hideAllSections();
+            document.getElementById("reviews").style.display = "block";
+        }
+    </script>
+    
+</body>
+</html>
+
+        

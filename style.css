@@ -1,0 +1,286 @@
+/* Негізгі стильдер */
+body {
+    font-family: 'Montserrat', sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+/* Навигация */
+header {
+    position: fixed;
+    width: 100%;
+    background-color: #3b4d7c;
+    color: #fff;
+    top: 0;
+    z-index: 1000;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+}
+
+.nav-links li {
+    margin-left: 20px;
+}
+
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.nav-links a:hover {
+    text-decoration: underline;
+}
+
+/* Хероу секциясы */
+.hero {
+    background: url('hero.jpg') center center/cover no-repeat;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding-top: 60px;
+}
+
+.hero-content {
+    background-color: rgba(0, 0, 0, 0.5);
+    padding: 40px;
+    border-radius: 10px;
+}
+
+.hero h1 {
+    color: #fff;
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    color: #ddd;
+    font-size: 20px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    background-color: #ff9933;
+    color: #fff;
+    padding: 15px 30px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 600;
+}
+
+.btn:hover {
+    background-color: #cc7a29;
+}
+
+/* Бөлімдер */
+section {
+    padding: 80px 20px;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 60px;
+    color: #3b4d7c;
+    font-size: 36px;
+}
+
+/* Жобалар бөлімі */
+.project-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.project-item {
+    width: 300px;
+    margin: 15px;
+    text-align: center;
+}
+
+.project-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.project-item h3 {
+    margin: 15px 0;
+}
+
+.project-item p {
+    color: #666;
+}
+
+.project-item .btn {
+    margin-top: 10px;
+}
+
+/* Тіркелу бөлімі */
+form {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+form label {
+    display: block;
+    margin-top: 15px;
+    font-weight: 500;
+}
+
+form input, form select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+form .btn {
+    width: 100%;
+    margin-top: 30px;
+}
+
+/* Пікірлер бөлімі */
+.review-slider {
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.review-item {
+    display: none;
+}
+
+.review-item p {
+    font-size: 20px;
+    font-style: italic;
+    margin-bottom: 20px;
+}
+
+.review-item h4 {
+    font-size: 18px;
+    color: #3b4d7c;
+}
+
+/* Күнтізбе бөлімі */
+table {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 15px;
+    text-align: left;
+}
+
+th {
+    background-color: #f2f2f2;
+}
+
+/* Аяқ жағы */
+footer {
+    background-color: #3b4d7c;
+    color: #fff;
+    text-align: center;
+    padding: 30px 20px;
+    position: relative;
+}
+
+.social-media {
+    margin-bottom: 15px;
+}
+
+.social-media a {
+    color: #fff;
+    margin: 0 10px;
+    font-size: 24px;
+    text-decoration: none;
+}
+
+.social-media a:hover {
+    color: #ff9933;
+}
+
+/* Мобильді стильдер */
+@media (max-width: 768px) {
+    .nav-links {
+        flex-direction: column;
+        background-color: #006699;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        width: 200px;
+        display: none;
+    }
+
+    .nav-links li {
+        margin: 15px 0;
+    }
+
+    .nav-links a {
+        font-size: 18px;
+    }
+
+    nav .menu-toggle {
+        display: block;
+        cursor: pointer;
+    }
+
+    .project-list {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero p {
+        font-size: 18px;
+    }
+}
+
+/* Мәзірді көрсету */
+.menu-toggle {
+    display: none;
+    font-size: 24px;
+    color: #fff;
+}
+
+/* JavaScript арқылы мобильді мәзірді көрсету */
+.menu-active .nav-links {
+    display: flex;
+    flex-direction: column;
+}
+nav ul li a {
+    padding: 3px 40x; /* Увеличиваем отступы внутри кнопок для улучшения внешнего вида */
+    font-size: 18px; /* Можно уменьшить размер текста, чтобы сделать кнопки меньше */
+    border-radius: 5px; /* Добавляем скругления для кнопок */
+    transition: background-color 0.3s ease; /* Добавляем плавный эффект для фона при наведении */
+}
+
+nav ul li a:hover {
+    background-color: #ffb84d; /* Цвет при наведении */
+}
